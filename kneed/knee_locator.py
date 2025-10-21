@@ -91,7 +91,7 @@ class KneeLocator(object):
         self.y_difference_minima = self.y_difference[self.minima_indices]
 
         # Step 5: Calculate thresholds
-        self.Tmx = self.y_difference_maxima - (
+        self.Tmx = self.y_difference_maxima + (
             self.S * np.abs(np.diff(self.x_normalized).mean())
         )
 
