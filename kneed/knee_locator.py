@@ -52,6 +52,13 @@ class KneeLocator(object):
             uspline = interpolate.interp1d(self.x, self.y)
             self.Ds_y = uspline(self.x)
         elif interp_method == "polynomial":
+            warnings.warn(
+                "{} is an invalid interp_method parameter, use either 'interp1d' or 'polynomial'".format(
+                    interp_method
+                )
+            )
+            return
+        else:
             pn_model = PolynomialFeatures(7)
             xpn = pn_model.fit_transform(self.x.reshape(-1, 1))
             regr_model = LinearRegression()
@@ -59,13 +66,6 @@ class KneeLocator(object):
             self.Ds_y = regr_model.predict(
                 pn_model.fit_transform(self.x.reshape(-1, 1))
             )
-        else:
-            warnings.warn(
-                "{} is an invalid interp_method parameter, use either 'interp1d' or 'polynomial'".format(
-                    interp_method
-                )
-            )
-            return
 
         # Step 2: normalize values
         self.x_normalized = self.__normalize(self.x)
