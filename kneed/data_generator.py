@@ -81,7 +81,7 @@ class DataGenerator(object):
         :rtypes: (array, array)
         """
         x = np.arange(0, 10)
-        y_concave_inc = np.array([0, 60, 80, 85, 90, 95, 96, 97, 98, 99])
+        y_concave_inc = np.array([1, 10, 16, 20, 23, 25, 26, 27, 27.5, 28])
         return x, y_concave_inc
 
     @staticmethod
