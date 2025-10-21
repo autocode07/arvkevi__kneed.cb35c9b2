@@ -171,11 +171,11 @@ class KneeLocator(object):
 
                 elif self.curve == "concave":
                     if self.direction == "decreasing":
-                        knee = self.x[-(threshold_index + 1)]
-                        norm_knee = self.x_normalized[-(threshold_index + 1)]
-                    else:
                         knee = self.x[threshold_index]
                         norm_knee = self.x_normalized[threshold_index]
+                    else:
+                        knee = self.x[-(threshold_index + 1)]
+                        norm_knee = self.x_normalized[-(threshold_index + 1)]
 
                 self.all_knees.add(knee)
                 self.all_norm_knees.add(norm_knee)
