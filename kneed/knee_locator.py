@@ -117,10 +117,6 @@ class KneeLocator(object):
         if direction == "decreasing":
             y = np.flip(y, axis=0)
 
-        if curve == "convex":
-            x = np.flip(x, axis=0)
-            y = np.flip(y, axis=0)
-
         return x, y
 
     def find_knee(self,):
