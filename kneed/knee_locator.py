@@ -7,6 +7,38 @@ import warnings
 
 
 class KneeLocator(object):
+
+    def plot_knee_normalized(self,):
+        """Plot the normalized curve, the difference curve (x_difference, y_normalized) and the knee, if it exists."""
+        import matplotlib.pyplot as plt
+
+        plt.figure(figsize=(6, 6))
+        plt.title("Normalized Knee Point")
+        plt.plot(self.x_normalized, self.y_normalized, "b", label="normalized curve")
+        plt.plot(self.x_difference, self.y_difference, "r", label="difference curve")
+        plt.xticks(
+            np.arange(self.x_normalized.min(), self.x_normalized.max() + 0.1, 0.1)
+        )
+        plt.yticks(
+            np.arange(self.y_difference.min(), self.y_normalized.max() + 0.1, 0.1)
+        )
+
+        plt.vlines(
+            self.norm_knee,
+            plt.ylim()[0],
+            plt.ylim()[1],
+            linestyles="--",
+            label="knee/elbow",
+        )
+        plt.legend(loc="best")
+
+    @property
+    def norm_elbow(self):
+        return self.norm_knee
+
+    @property
+    def all_elbows(self):
+        return self.all_knees
     def __init__(
         self,
         x,
@@ -98,6 +130,22 @@ class KneeLocator(object):
         # Step 6: find knee
         self.knee, self.norm_knee = self.find_knee()
 
+    def plot_knee(self,):
+        """Plot the curve and the knee, if it exists"""
+        import matplotlib.pyplot as plt
+
+        plt.figure(figsize=(6, 6))
+        plt.title("Knee Point")
+        plt.plot(self.x, self.y, "b", label="data")
+        plt.vlines(
+            self.knee, plt.ylim()[0], plt.ylim()[1], linestyles="--", label="knee/elbow"
+        )
+        plt.legend(loc="best")
+
+    @property
+    def all_norm_elbows(self):
+        return self.all_norm_knees
+
     @staticmethod
     def __normalize(a):
         """normalize an array
@@ -105,23 +153,6 @@ class KneeLocator(object):
         :type a: array
         """
         return (a - min(a)) / (max(a) - min(a))
-
-    @staticmethod
-    def transform_xy(x, y, direction, curve):
-        """transform x and y to concave, increasing based on given direction and curve"""
-        # convert elbows to knees
-        if curve == "convex":
-            x = x.max() - x
-            y = y.max() - y
-        # flip decreasing functions to increasing
-        if direction == "decreasing":
-            y = np.flip(y, axis=0)
-
-        if curve == "convex":
-            x = np.flip(x, axis=0)
-            y = np.flip(y, axis=0)
-
-        return x, y
 
     def find_knee(self,):
         """This function finds and sets the knee value and the normalized knee value. """
@@ -190,55 +221,24 @@ class KneeLocator(object):
 
         return knee, norm_knee
 
-    def plot_knee_normalized(self,):
-        """Plot the normalized curve, the difference curve (x_difference, y_normalized) and the knee, if it exists."""
-        import matplotlib.pyplot as plt
+    @staticmethod
+    def transform_xy(x, y, direction, curve):
+        """transform x and y to concave, increasing based on given direction and curve"""
+        # convert elbows to knees
+        if curve == "convex":
+            x = x.max() - x
+            y = y.max() - y
+        # flip decreasing functions to increasing
+        if direction == "decreasing":
+            y = np.flip(y, axis=0)
 
-        plt.figure(figsize=(6, 6))
-        plt.title("Normalized Knee Point")
-        plt.plot(self.x_normalized, self.y_normalized, "b", label="normalized curve")
-        plt.plot(self.x_difference, self.y_difference, "r", label="difference curve")
-        plt.xticks(
-            np.arange(self.x_normalized.min(), self.x_normalized.max() + 0.1, 0.1)
-        )
-        plt.yticks(
-            np.arange(self.y_difference.min(), self.y_normalized.max() + 0.1, 0.1)
-        )
+        if curve == "convex":
+            x = np.flip(x, axis=0)
+            y = np.flip(y, axis=0)
 
-        plt.vlines(
-            self.norm_knee,
-            plt.ylim()[0],
-            plt.ylim()[1],
-            linestyles="--",
-            label="knee/elbow",
-        )
-        plt.legend(loc="best")
-
-    def plot_knee(self,):
-        """Plot the curve and the knee, if it exists"""
-        import matplotlib.pyplot as plt
-
-        plt.figure(figsize=(6, 6))
-        plt.title("Knee Point")
-        plt.plot(self.x, self.y, "b", label="data")
-        plt.vlines(
-            self.knee, plt.ylim()[0], plt.ylim()[1], linestyles="--", label="knee/elbow"
-        )
-        plt.legend(loc="best")
+        return x, y
 
     # Niceties for users working with elbows rather than knees
     @property
     def elbow(self):
         return self.knee
-
-    @property
-    def norm_elbow(self):
-        return self.norm_knee
-
-    @property
-    def all_elbows(self):
-        return self.all_knees
-
-    @property
-    def all_norm_elbows(self):
-        return self.all_norm_knees
