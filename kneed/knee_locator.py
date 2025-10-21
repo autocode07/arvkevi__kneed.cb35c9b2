@@ -6,7 +6,7 @@ from sklearn.linear_model import LinearRegression
 import warnings
 
 
-class KneeLocator(object):
+class KneeLocator():
     def __init__(
         self,
         x,
