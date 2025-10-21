@@ -226,11 +226,6 @@ class KneeLocator(object):
         )
         plt.legend(loc="best")
 
-    # Niceties for users working with elbows rather than knees
-    @property
-    def elbow(self):
-        return self.knee
-
     @property
     def norm_elbow(self):
         return self.norm_knee
